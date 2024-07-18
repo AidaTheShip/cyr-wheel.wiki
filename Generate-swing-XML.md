@@ -9,11 +9,12 @@ and returns the appropriate xml file
 
 
 
-` 
+``
 def gen_xml(l = 1, delta_l = 0.5, m = 1, qpos = [0.2,delta_l / 2], qvel = [0,0], save=False): 
     half_arm_length = (l + delta_l / 2) / 2
     arm_pos = 10 - half_arm_length
     sphere_pos = arm_pos - half_arm_length + delta_l / 2
+
     xml = f'''
     <mujoco>
     <worldbody>
@@ -47,4 +48,6 @@ def gen_xml(l = 1, delta_l = 0.5, m = 1, qpos = [0.2,delta_l / 2], qvel = [0,0],
     if save:
         with open('/Users/adampearl/Desktop/cyr-wheel/Control/swing.xml', 'w') as file:
             file.write(xml)
-    return xml`
+    return xml
+
+``
